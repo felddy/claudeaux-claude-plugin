@@ -1,9 +1,15 @@
 ---
 name: release-please
 
-# Maintains a release PR from conventional commits; merging it bumps
-# .claude-plugin/plugin.json, updates the changelog, and tags vX.Y.Z.
-# The felddy/claude-plugins marketplace pins installs to those tags.
+# Maintains a release PR; merging it bumps .claude-plugin/plugin.json,
+# updates the changelog, and tags vX.Y.Z. The felddy/claude-plugins
+# marketplace pins installs to those tags.
+#
+# Runs with a Claudeaux app token rather than GITHUB_TOKEN so that
+# release PRs trigger lint, commits arrive GitHub-signed, and the tag
+# push clears the version-tag ruleset, which lists the app as a bypass
+# actor. Requires the CLAUDEAUX_APP_ID variable and the
+# CLAUDEAUX_PRIVATE_KEY secret.
 
 on:  # yamllint disable-line rule:truthy
   push:
@@ -15,9 +21,14 @@ permissions: {}
 jobs:
   release-please:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      pull-requests: write
     steps:
       # yamllint disable-line rule:line-length
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3
+        id: claudeaux
+        with:
+          app-id: ${{ vars.CLAUDEAUX_APP_ID }}
+          private-key: ${{ secrets.CLAUDEAUX_PRIVATE_KEY }}
+      # yamllint disable-line rule:line-length
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7  # v5.0.0
+        with:
+          token: ${{ steps.claudeaux.outputs.token }}
