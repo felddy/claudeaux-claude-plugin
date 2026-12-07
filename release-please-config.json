@@ -3,14 +3,14 @@
   "include-component-in-tag": false,
   "packages": {
     ".": {
-      "release-type": "simple",
       "extra-files": [
         {
-          "type": "json",
+          "jsonpath": "$.version",
           "path": ".claude-plugin/plugin.json",
-          "jsonpath": "$.version"
+          "type": "json"
         }
-      ]
+      ],
+      "release-type": "simple"
     }
   }
 }

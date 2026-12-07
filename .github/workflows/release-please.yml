@@ -28,6 +28,10 @@ jobs:
         with:
           app-id: ${{ vars.CLAUDEAUX_APP_ID }}
           private-key: ${{ secrets.CLAUDEAUX_PRIVATE_KEY }}
+          # Scope the minted token to what release-please needs rather
+          # than the installation's blanket grant.
+          permission-contents: write
+          permission-pull-requests: write
       # yamllint disable-line rule:line-length
       - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7  # v5.0.0
         with:
