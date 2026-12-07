@@ -6,5 +6,5 @@
   "description": "Claudeaux: a swamp-seasoned Claude persona and GitHub collaboration conventions: voice, review workflow, and GitHub App identity helpers.",
   "icon": "./assets/claudeaux.png",
   "name": "claudeaux",
-  "version": "0.1.0"
+  "version": "0.2.0"
 }
