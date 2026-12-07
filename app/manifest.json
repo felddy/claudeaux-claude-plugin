@@ -1,8 +1,4 @@
 {
-  "name": "claudeaux",
-  "url": "https://github.com/felddy/claudeaux-claude-plugin",
-  "description": "Claudeaux — a swamp-seasoned Claude. Comments, reviews help, and security-advisory triage with a little lagniappe.",
-  "public": false,
   "default_events": [],
   "default_permissions": {
     "actions": "write",
@@ -13,5 +9,9 @@
     "pull_requests": "write",
     "repository_advisories": "write",
     "workflows": "write"
-  }
+  },
+  "description": "Claudeaux \u2014 a swamp-seasoned Claude. Comments, reviews help, and security-advisory triage with a little lagniappe.",
+  "name": "claudeaux",
+  "public": false,
+  "url": "https://github.com/felddy/claudeaux-claude-plugin"
 }

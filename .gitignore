@@ -8,3 +8,7 @@
 # Local scratch
 __pycache__/
 .DS_Store
+
+## Lint ##
+# Rendered from the central base by render-lint-config; never committed.
+.pre-commit-config.yaml

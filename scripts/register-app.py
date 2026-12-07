@@ -13,6 +13,7 @@ Usage:
     register-app.py --org ORG    # register under an org you own
 """
 
+# Standard Python Libraries
 import argparse
 import http.server
 import json
@@ -55,6 +56,7 @@ def main() -> int:
     class Handler(http.server.BaseHTTPRequestHandler):
         def do_GET(self):  # noqa: N802
             if self.path.startswith("/callback"):
+                # Standard Python Libraries
                 from urllib.parse import parse_qs, urlparse
 
                 query = parse_qs(urlparse(self.path).query)
@@ -85,7 +87,7 @@ def main() -> int:
         method="POST",
         headers={"Accept": "application/vnd.github+json"},
     )
-    with urllib.request.urlopen(request) as response:
+    with urllib.request.urlopen(request) as response:  # nosec B310 — https API
         app = json.load(response)
 
     CONFIG_DIR.mkdir(parents=True, exist_ok=True)

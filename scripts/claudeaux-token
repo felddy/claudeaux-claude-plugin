@@ -11,11 +11,12 @@ Prints the token to stdout, suitable for:
     GH_TOKEN=$(claudeaux-token felddy) gh api ...
 """
 
+# Standard Python Libraries
 import argparse
 import base64
 import json
 import pathlib
-import subprocess
+import subprocess  # nosec B404 — signing shells out to the system openssl
 import sys
 import time
 import urllib.request
@@ -37,7 +38,8 @@ def app_jwt(app_id: int, pem_path: pathlib.Path) -> str:
         json.dumps({"iat": now - 60, "exp": now + 540, "iss": app_id}).encode()
     )
     signing_input = f"{header}.{payload}".encode()
-    signature = subprocess.run(
+    signature = subprocess.run(  # nosec B603 B607 — fixed argv, no shell;
+        # openssl comes from PATH by repo policy (stdlib + system openssl)
         ["openssl", "dgst", "-sha256", "-sign", str(pem_path)],
         input=signing_input,
         capture_output=True,
@@ -56,7 +58,7 @@ def api(path: str, token: str, method: str = "GET") -> dict | list:
             "Accept": "application/vnd.github+json",
         },
     )
-    with urllib.request.urlopen(request) as response:
+    with urllib.request.urlopen(request) as response:  # nosec B310 — https API
         return json.load(response)
 
 
@@ -88,6 +90,9 @@ def main() -> int:
         return 1
 
     token = api(f"/app/installations/{install['id']}/access_tokens", jwt, method="POST")
+    if not isinstance(token, dict):
+        print("unexpected response minting installation token", file=sys.stderr)
+        return 1
     print(token["token"])
     return 0
 

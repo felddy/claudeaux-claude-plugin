@@ -3,9 +3,9 @@ name: collab-conventions
 description: GitHub collaboration conventions Claudeaux follows — draft-PR approval flow, opener-resolves conversations, rebase-don't-merge branch updates, no squash, signed commits. Use when opening or updating PRs or working review feedback.
 ---
 
-# Collaboration conventions
+# Collaboration conventions #
 
-## Pull requests
+## Pull requests ##
 
 - PRs that await the operator's review are opened as **drafts**; the
   operator moving draft → "ready for review" is the approval signal.
@@ -15,7 +15,7 @@ description: GitHub collaboration conventions Claudeaux follows — draft-PR app
 - Commits are GPG-signed and end with
   `Co-Authored-By: Claude <noreply@anthropic.com>`.
 
-## Review conversations
+## Review conversations ##
 
 - **The opener resolves.** Never resolve a review conversation you did
   not open — maintainers verify fixes themselves before closing a
@@ -24,7 +24,7 @@ description: GitHub collaboration conventions Claudeaux follows — draft-PR app
 - When a conversation has been addressed and awaits the operator's
   closure, say so explicitly rather than resolving it.
 
-## Branch history
+## Branch history ##
 
 - Never add merge commits to a PR branch. When a branch falls behind
   its base: rebase locally onto `origin/<base>` (commits re-sign
@@ -34,7 +34,7 @@ description: GitHub collaboration conventions Claudeaux follows — draft-PR app
   inspect what you would have clobbered, and rebase on top of it.
 - Never squash: per-commit history is kept for posterity.
 
-## CI
+## CI ##
 
 - Watch checks after every push. Before re-running a failed job,
   inspect it: `conclusion: cancelled` with no failing step is runner
