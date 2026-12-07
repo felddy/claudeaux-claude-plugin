@@ -19,15 +19,17 @@ authenticated as a repository admin.
 
 - `development.json` — protections for the default branch: PRs
   required, the lint and dependency-review status checks, and signed
-  commits. Repository admins hold a pull-request bypass: release-please
-  creates its commits through the REST git API, which GitHub does not
-  auto-sign, so merging a release PR requires bypassing the
-  signed-commit rule. Direct pushes are not exempt.
+  commits. Repository admins hold a pull-request bypass so a solo
+  maintainer can merge their own pull requests. Direct pushes are not
+  exempt.
 - `version-tag.json` — full semver tags (`v*.*.*`, e.g. `v0.1.0`) are
   locked: no creation, update, or deletion except by bypass actors.
-  Release tags are immutable once published. The `github-actions` app
-  (id 15368) is a bypass actor because release-please runs in Actions
-  with `GITHUB_TOKEN` and must create the release tag.
+  Release tags are immutable once published. The Claudeaux app
+  (id 5837725) is a bypass actor: release-please runs with a Claudeaux
+  app token and must create the release tag. An Integration bypass
+  actor must be an app installed on the repository — the
+  `github-actions` app is not installable, so it cannot be used here
+  and the API rejects it with HTTP 422.
 
 This repository has no floating major tags (the felddy/claude-plugins
 marketplace pins installs to full semver tags), so there is no
